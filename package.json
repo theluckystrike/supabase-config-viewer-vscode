@@ -1,0 +1,317 @@
+{
+  "name": "zovo-supabase-config-viewer",
+  "displayName": "Supabase Config & RLS Auditor",
+  "description": "Inspect supabase/config.toml, *.supabase.toml and supabase.toml files offline in VS Code: API, DB, Auth, Storage, Realtime and Edge Functions explorer, port and schema exposure table, and static security findings without Supabase CLI or cloud calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/supabase-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/supabase-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/supabase-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "supabase",
+    "config.toml",
+    "rls",
+    "postgres",
+    "edge-functions",
+    "auth",
+    "storage",
+    "auditor"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-supaview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-supaview.viewer",
+        "displayName": "Supabase Config & RLS Auditor",
+        "selector": [
+          {
+            "filenamePattern": "**/supabase/config.toml"
+          },
+          {
+            "filenamePattern": "*.supabase.toml"
+          },
+          {
+            "filenamePattern": "supabase.toml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSupaview.openWith",
+        "title": "Open in Supabase Config & RLS Auditor",
+        "category": "Supabase Config & RLS Auditor",
+        "icon": "$(database)"
+      },
+      {
+        "command": "zovoSupaview.openSample",
+        "title": "Open the Sample supabase.toml File",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.auditSupabase",
+        "title": "Audit Supabase auth & RLS security (Pro, 1 free try)",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.diffConfigs",
+        "title": "Compare two Supabase configs (Pro, 1 free try)",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.exportProjectSpec",
+        "title": "Export Supabase service & port inventory (Pro, 1 free try)",
+        "category": "Supabase Config & RLS Auditor"
+      },
+      {
+        "command": "zovoSupaview.zovoPro.auditSupabase",
+        "title": "Zovo Pro: Audit Supabase auth & RLS security"
+      },
+      {
+        "command": "zovoSupaview.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two Supabase configs"
+      },
+      {
+        "command": "zovoSupaview.zovoPro.exportProjectSpec",
+        "title": "Zovo Pro: Export Supabase service & port inventory"
+      },
+      {
+        "command": "zovoSupaview.zovoTitle.auditSupabase",
+        "title": "Zovo Pro: Audit Supabase auth & RLS security"
+      },
+      {
+        "command": "zovoSupaview.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two Supabase configs"
+      },
+      {
+        "command": "zovoSupaview.zovoTitle.exportProjectSpec",
+        "title": "Zovo Pro: Export Supabase service & port inventory"
+      },
+      {
+        "command": "zovoSupaview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSupaview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSupaview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSupaview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSupaview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSupaview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSupaview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSupaview.zovoTitle.auditSupabase",
+          "when": "activeCustomEditorId == 'zovo-supaview.viewer' && config.zovoSupaview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSupaview.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-supaview.viewer' && config.zovoSupaview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSupaview.zovoTitle.exportProjectSpec",
+          "when": "activeCustomEditorId == 'zovo-supaview.viewer' && config.zovoSupaview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSupaview.openWith",
+          "when": "resourceFilename =~ /^(config\\.toml|supabase\\.toml|.*\\.supabase\\.toml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSupaview.zovoPro.auditSupabase",
+          "when": "resourceFilename =~ /^(config\\.toml|supabase\\.toml|.*\\.supabase\\.toml)$/i && !explorerResourceIsFolder && config.zovoSupaview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSupaview.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(config\\.toml|supabase\\.toml|.*\\.supabase\\.toml)$/i && !explorerResourceIsFolder && config.zovoSupaview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSupaview.zovoPro.exportProjectSpec",
+          "when": "resourceFilename =~ /^(config\\.toml|supabase\\.toml|.*\\.supabase\\.toml)$/i && !explorerResourceIsFolder && config.zovoSupaview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSupaview.auditSupabase",
+          "when": "config.zovoSupaview.showProTools"
+        },
+        {
+          "command": "zovoSupaview.diffConfigs",
+          "when": "config.zovoSupaview.showProTools"
+        },
+        {
+          "command": "zovoSupaview.exportProjectSpec",
+          "when": "config.zovoSupaview.showProTools"
+        },
+        {
+          "command": "zovoSupaview.zovoPro.auditSupabase",
+          "when": "false"
+        },
+        {
+          "command": "zovoSupaview.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSupaview.zovoPro.exportProjectSpec",
+          "when": "false"
+        },
+        {
+          "command": "zovoSupaview.zovoTitle.auditSupabase",
+          "when": "false"
+        },
+        {
+          "command": "zovoSupaview.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSupaview.zovoTitle.exportProjectSpec",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Supabase Config & RLS Auditor",
+      "properties": {
+        "zovoSupaview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Supabase Config & RLS Auditor."
+        },
+        "zovoSupaview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Configuration entries shown on one page."
+        },
+        "zovoSupaview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Supabase security audit, config diff and service inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSupaview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSupaview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.supaview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSupaview.start",
+        "title": "Get started with Supabase Config & RLS Auditor",
+        "description": "Inspect supabase/config.toml, *.supabase.toml and supabase.toml files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Supabase config file",
+            "description": "Click any supabase/config.toml, *.supabase.toml or supabase.toml file in the Explorer, or run Open in Supabase Config & RLS Auditor.\n[Open the sample supabase.toml file](command:zovoSupaview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A supabase.toml file open in the viewer showing API, DB, Auth, Storage, Realtime and Edge Functions configuration, port and schema exposure, and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSupaview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

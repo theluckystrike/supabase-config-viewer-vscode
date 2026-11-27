@@ -1,0 +1,44 @@
+project_id = "acme-saas-hardened"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 500
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+[storage.buckets.documents]
+public = false
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "https://app.acme.example"
+minimum_password_length = 12
+enable_anonymous_sign_ins = false
+jwt_secret = "env(SUPABASE_JWT_SECRET)"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.external.github]
+enabled = true
+client_id = "env(GITHUB_CLIENT_ID)"
+secret = "env(GITHUB_CLIENT_SECRET)"
+
+[realtime]
+enabled = true
+
+[functions.billing-sync]
+verify_jwt = true
+entrypoint = "./functions/billing-sync/index.ts"

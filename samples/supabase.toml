@@ -1,0 +1,57 @@
+project_id = "acme-saas-prod"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public", "auth"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.buckets.avatars]
+public = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/png", "image/jpeg"]
+
+[auth]
+enabled = true
+site_url = "http://app.acme.example"
+minimum_password_length = 6
+enable_anonymous_sign_ins = true
+jwt_secret = "super-secret-hardcoded-jwt-key-12345"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[auth.external.github]
+enabled = true
+client_id = "env(GITHUB_CLIENT_ID)"
+secret = "ghp_plaintext_oauth_secret_98765"
+
+[realtime]
+enabled = true
+
+[functions.stripe-webhook]
+verify_jwt = false
+entrypoint = "./functions/stripe-webhook/index.ts"
+
+[functions.billing-sync]
+verify_jwt = true
+entrypoint = "./functions/billing-sync/index.ts"
